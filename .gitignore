@@ -1,0 +1,65 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*.json
+*secret*.json
+
+# Databases
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+*.db-wal
+*.db-shm
+.streamlit/secrets.toml
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite-journal
+*.sqlite3-wal
+*.sqlite3-shm
+*.sqlite3-journal
+*.p12
+*.pfx
+
+# Python caches and build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
+
+# Logs and local outputs
+data/fallback_spool.jsonl
+logs/
+*.log
+
+# OS and IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Original assignment document (excluded from public repo)
+AI_Engineer_Assignment_Lead_Automation_Candidate.docx
+
+# Local release preparation and historical working notes
+/*_REPORT.md
+/PROJECT_PLAN.md
+**/.gitkeep
+/docs/screenshots/lead_crm.png
+*.eml
+*.msg

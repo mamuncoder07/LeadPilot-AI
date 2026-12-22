@@ -1,0 +1,1 @@
+{"id": "case-41", "prompt": "v1", "model": "gemini-3.5-flash-lite", "timestamp": "2026-12-17T15:55:31.820774+00:00", "complete": true, "first_route": "opt_out", "category": null, "score": null, "route": "opt_out", "fields": {}, "seconds": 0.047, "json_valid": [], "api_errors": [], "digest": "4206baa474fb30e23dd69f5ab792846d5f44bd3f3906fe2576190461b2da3e8e"}

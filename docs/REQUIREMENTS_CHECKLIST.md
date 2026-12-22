@@ -1,0 +1,29 @@
+# Assignment audit
+Status describes the local deliverable, not a production certification. The assessment permits SQLite and simulated channels and follow-ups. Google Meet is simulated here; no calendar reservation occurs. Completed denotes local implementation, not measured perfection.
+
+| Requirement | Status | Supporting evidence | Known limitation |
+|---|---|---|---|
+| Instagram DM/comment/form and website capture, common schema | Completed | [Payloads](../app/schemas.py), [normalization](../app/services/normalization.py) | Simulators, not Meta ingestion. |
+| Structured need, budget, timing, authority, company/location and contact; validate, retry and repair | Completed | [Qualification](../app/agents/qualification_agent.py), [phase 2 tests](../tests/test_phase2_workflow.py) | Valid JSON can still be incorrect. |
+| One or two clarifications and conservative no-reply scoring | Completed | [Workflow and timeout API](../app/main.py) | Timeout operation needs an external trigger. |
+| CRM ID, contacts, sources, timestamps, owner, fields, score, reasons, status and history | Completed | [Models](../app/models.py) | Owner and missing fields can be null. |
+| Enforce valid transitions in code | Completed | [Status service](../app/services/status.py) | Not a substitute for operator authorization. |
+| Score and explain ordinary leads; confidence calibration | Partial | [Rubric](scoring_rubric.md), [scoring](../app/services/scoring.py) | Safety/replay may skip scoring; confidence heuristic is not empirically calibrated. |
+| Hot consultation conversation, Warm personalized follow-up, Cold park, low-confidence review | Implemented; performance partial | [Actions](../app/services/actions.py), [route tests](../tests/test_phase2_workflow.py) | Simulated Google Meet slots; only 4/10 v1 and 0/10 v2 Hot cases reached slot offers. |
+| Cross-channel deduplication and webhook idempotency | Completed | [CRM tests](../tests/test_phase1_api_and_crm.py), [Phase 3 tests](../tests/test_phase3_guardrails_and_reliability.py) | Shared identifier required; conflicts go to review. |
+| Timeouts, malformed output, CRM/delivery failure, bounded retry, fallback and error queue | Completed | [Recovery](reliability.md), [failure tests](../tests/test_phase3_guardrails_and_reliability.py) | Local spool replay requires coordinated ingestion. |
+| Per-lead contact limits, opt-out and audit of input/output/decision/action/model/prompt | Completed | [Models](../app/models.py), [action service](../app/services/actions.py) | No external exactly-once guarantee. |
+| Injection resistance; factual follow-up and constrained templates | Partial | [Guardrails](guardrails.md), [security](../app/guardrails/security.py) | Tested examples, not a guarantee against novel instructions or extraction errors. |
+| PII masking, synthetic data, env-based secrets, sensitive-case handover | Implemented; limited assurance | [Security](../app/guardrails/security.py), [settings example](../.env.example) | Runtime CRM and outage spool must stay private. |
+| At least 30 labelled scenarios; 5 each clear Hot/Warm/Cold, 5 ambiguous, 3 repeat, 4 adversarial/sensitive, 3 noisy | Dataset minima met with overlapping tags | [Case mapping](../evaluation/analysis.md) | Only two explicit clarification-first labels. Three webhook repeats, not cross-channel benchmark pairs. Execution incomplete.
+| Full-workflow harness, JSON and readable report, two variants on same labels | Partial | [Runner](../evaluation/run.py), [controlled report](../evaluation/results/controlled/report.md) | Both variants targeted 37; only 48/74 completed. |
+| Accuracy, confusion matrix, precision/recall, Hot recall and failure analysis | Partial | [Metrics](../evaluation/results/controlled/metrics.json), [findings](../evaluation/results/controlled/findings.md) | Conditional on completed cases. Hot misses explicitly inspected; no held-out tuning. |
+| Field accuracy, routing, duplicates, latency and cost per lead | Partial | [Report code](../evaluation/report.py), [paired metrics](../evaluation/results/controlled/paired.json) | Selected fields only; latency includes pacing; no measured billing. |
+| Comparison table and justified prompt selection | Partial | [Controlled comparison](../evaluation/results/controlled/report.md) | No defensible winner; v1 has no completed Cold case. |
+| README with setup/assumptions, diagrams, prompt pack/schema/design notes, rubric | Completed | [README](../README.md), [architecture](ARCHITECTURE.md), [prompts](../prompts/), [schema](../app/schemas.py), [rubric](scoring_rubric.md) | Prompt versions share code-defined schema. |
+| Product thinking, metrics, risk and reflection | Completed | [Mini PRD](MINI_PRD.md), [reflection](REFLECTION.md) | Proposed operating KPIs are not measured production outcomes. |
+| 3–5 minute video with Hot/Warm/Cold and adversarial case | Missing | [Demo script](DEMO_SCRIPT.md), [four scenario tests](../tests/test_demo_scenarios.py) | Video not recorded. |
+| Public GitHub repo and meaningful commits | Missing | Local Git inventory | No reachable commits; no authorized publication. |
+| Submit links by deadline; prepare 30-minute walkthrough; disclose AI use | Partial | [Submission checklist](SUBMISSION_CHECKLIST.md), [interview guide](INTERVIEW_GUIDE.md), [disclosure](REFLECTION.md) | Submission, recording and walkthrough remain human tasks. |
+| Optional: dashboard and multilingual handling | Completed | [Dashboard](../dashboard/app.py), [guardrails](guardrails.md) | Scripted extraction only; simulated channels and meetings; language coverage is finite. |
+| Optional: real Instagram/WhatsApp, hosted tracing and human-outcome feedback loop | Missing | [Architecture](ARCHITECTURE.md) | Local audit trail and ticket resolution are not those integrations. |

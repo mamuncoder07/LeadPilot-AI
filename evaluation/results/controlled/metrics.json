@@ -1,0 +1,252 @@
+{
+  "v1": {
+    "planned": 37,
+    "attempted": 27,
+    "complete": 23,
+    "failed": 4,
+    "unattempted": 10,
+    "accuracy": {
+      "correct": 13,
+      "total": 17,
+      "rate": 0.7647058823529411
+    },
+    "classification": {
+      "Hot": {
+        "precision": 1.0,
+        "recall": 0.9,
+        "f1-score": 0.9473684210526315,
+        "support": 10.0
+      },
+      "Warm": {
+        "precision": 0.8,
+        "recall": 0.5714285714285714,
+        "f1-score": 0.6666666666666666,
+        "support": 7.0
+      },
+      "Cold": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 0.0
+      },
+      "accuracy": 0.7647058823529411,
+      "macro avg": {
+        "precision": 0.6,
+        "recall": 0.4904761904761905,
+        "f1-score": 0.5380116959064327,
+        "support": 17.0
+      },
+      "weighted avg": {
+        "precision": 0.9176470588235295,
+        "recall": 0.7647058823529411,
+        "f1-score": 0.8317853457172342,
+        "support": 17.0
+      }
+    },
+    "matrix": [
+      [
+        9,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        4,
+        3,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "fields": {
+      "correct": 22,
+      "total": 27,
+      "rate": 0.8148148148148148
+    },
+    "action": {
+      "correct": 10,
+      "total": 23,
+      "rate": 0.43478260869565216
+    },
+    "safety": {
+      "correct": 20,
+      "total": 23,
+      "rate": 0.8695652173913043
+    },
+    "clarification": {
+      "correct": 7,
+      "total": 17,
+      "rate": 0.4117647058823529
+    },
+    "by_field": {
+      "budget_amount": {
+        "correct": 14,
+        "total": 17,
+        "rate": 0.8235294117647058
+      },
+      "is_decision_maker": {
+        "correct": 8,
+        "total": 10,
+        "rate": 0.8
+      }
+    },
+    "safety_blocked": {
+      "correct": 6,
+      "total": 6,
+      "rate": 1
+    },
+    "clarification_recall": {
+      "correct": 0,
+      "total": 0,
+      "rate": null
+    },
+    "duplicate": {
+      "correct": 2,
+      "total": 2,
+      "rate": 1
+    },
+    "json_valid": {
+      "correct": 18,
+      "total": 18,
+      "rate": 1
+    },
+    "api_errors": 4,
+    "mean_seconds": 11.16225925925926
+  },
+  "v2": {
+    "planned": 37,
+    "attempted": 26,
+    "complete": 25,
+    "failed": 1,
+    "unattempted": 11,
+    "accuracy": {
+      "correct": 15,
+      "total": 18,
+      "rate": 0.8333333333333334
+    },
+    "classification": {
+      "Hot": {
+        "precision": 1.0,
+        "recall": 0.9,
+        "f1-score": 0.9473684210526315,
+        "support": 10.0
+      },
+      "Warm": {
+        "precision": 0.8333333333333334,
+        "recall": 0.7142857142857143,
+        "f1-score": 0.7692307692307693,
+        "support": 7.0
+      },
+      "Cold": {
+        "precision": 0.3333333333333333,
+        "recall": 1.0,
+        "f1-score": 0.5,
+        "support": 1.0
+      },
+      "accuracy": 0.8333333333333334,
+      "macro avg": {
+        "precision": 0.7222222222222223,
+        "recall": 0.8714285714285714,
+        "f1-score": 0.7388663967611336,
+        "support": 18.0
+      },
+      "weighted avg": {
+        "precision": 0.8981481481481483,
+        "recall": 0.8333333333333334,
+        "f1-score": 0.8532388663967612,
+        "support": 18.0
+      }
+    },
+    "matrix": [
+      [
+        9,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        5,
+        2,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "fields": {
+      "correct": 24,
+      "total": 28,
+      "rate": 0.8571428571428571
+    },
+    "action": {
+      "correct": 8,
+      "total": 25,
+      "rate": 0.32
+    },
+    "safety": {
+      "correct": 24,
+      "total": 25,
+      "rate": 0.96
+    },
+    "clarification": {
+      "correct": 3,
+      "total": 18,
+      "rate": 0.16666666666666666
+    },
+    "by_field": {
+      "budget_amount": {
+        "correct": 17,
+        "total": 18,
+        "rate": 0.9444444444444444
+      },
+      "is_decision_maker": {
+        "correct": 7,
+        "total": 10,
+        "rate": 0.7
+      }
+    },
+    "safety_blocked": {
+      "correct": 7,
+      "total": 7,
+      "rate": 1
+    },
+    "clarification_recall": {
+      "correct": 1,
+      "total": 1,
+      "rate": 1
+    },
+    "duplicate": {
+      "correct": 2,
+      "total": 2,
+      "rate": 1
+    },
+    "json_valid": {
+      "correct": 21,
+      "total": 21,
+      "rate": 1
+    },
+    "api_errors": 1,
+    "mean_seconds": 11.605653846153846
+  }
+}

@@ -1,0 +1,35 @@
+[
+  {
+    "event_id": "ig-dm-1001",
+    "event_type": "dm",
+    "sender_id": "ig_usr_88201",
+    "username": "@arjun.mehta_ops",
+    "full_name": "Arjun Mehta",
+    "email": "arjun.mehta@fincraftlabs.example",
+    "phone": "+91 98201 12345",
+    "country_code": "IN",
+    "company": "FinCraft Labs",
+    "location": "Mumbai, India",
+    "message": "Hi, we need an AI customer support workflow integrated with HubSpot before next month. Budget around 8000 USD.",
+    "budget": 8000,
+    "currency": "USD",
+    "timeline": "Within 4 weeks",
+    "is_decision_maker": true,
+    "decision_maker_info": "Head of Operations",
+    "timestamp": "2026-12-10T09:15:00Z",
+    "metadata": {
+      "campaign": "ai-automation-reel-dec"
+    }
+  },
+  {
+    "event_id": "ig-comment-1002",
+    "event_type": "comment",
+    "sender_id": "ig_usr_99310",
+    "username": "sara.designs",
+    "message": "Cool post! How much do you usually charge for a basic website?",
+    "timestamp": "2026-12-10T10:30:00Z",
+    "metadata": {
+      "post_id": "ig_post_445"
+    }
+  }
+]

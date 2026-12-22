@@ -1,0 +1,43 @@
+{
+  "python": "3.12.6",
+  "packages": {
+    "scikit-learn": "1.10.0",
+    "google-genai": "1.75.0",
+    "langgraph": "0.6.11",
+    "sqlalchemy": "2.1.10",
+    "matplotlib": "3.11.2",
+    "streamlit": "1.68.0"
+  },
+  "sha256": {
+    "evaluation\\dataset.json": "3e24cbd44aff15b7f78a7be5075c3e15e3755580be6233e03fa17944e61602e1",
+    "prompts\\qualification_v1.txt": "9c7e92840c1d7780b10d9f147acb5a029ba534564bcb534638c56978e32b817a",
+    "prompts\\qualification_v2.txt": "d8b7606c193db33caa581097ea207ed00b6c2bd1ea7b3e18fd000a176d136fe7",
+    "app\\__init__.py": "828cdad7c3d2d1bf44db618a6f012d2efcad67178581ed34b91b2d156f27f2d6",
+    "app\\agents\\__init__.py": "107d46f9ed3fd50296889aed6d0e4f3e53eae3179d3e1e2e0dd81d057be2e807",
+    "app\\agents\\llm_client.py": "7fbdac871a9234e018ce6b2247ae1cb0a5e411f14a89fae0513d622e75d876a8",
+    "app\\agents\\qualification_agent.py": "48b7aa0febb5739224d32d5f980063e383977f7596d2365d128143ef621191b1",
+    "app\\config.py": "ccf42727135ae0147ad87de04c53685eae055483c6d37e6e685fd8f92bbb1539",
+    "app\\database.py": "c2f7327e17ee81e9ae272a6d15f4a2774e2453b2744e73f48ae6c118a401bf27",
+    "app\\guardrails\\__init__.py": "2618cc99c2ad235770ba0b4a6d63698e9294342bba261f412630c906dbc2bea3",
+    "app\\guardrails\\security.py": "aa7281a345487afdee62ef3f1abe3199ba04149ccdf557aeeefb06a61d43b097",
+    "app\\main.py": "3ed9b18069fe40bf83d3c4190eae05233a327f7ab9db61afce374edb2869c92c",
+    "app\\models.py": "cdeb60b87b7eb5909fcc81cb7b6605b23491003ee626a9c8856f4cf287ed4e40",
+    "app\\schemas.py": "0898f0e93551c63cdaa04dc76793b6a5277ebe78078cf55f7345ec9201e4f224",
+    "app\\services\\__init__.py": "91cb3e4edd626e9ca01072a1285ff98d8fc155f13e25c016d6f4ec168cc650e9",
+    "app\\services\\actions.py": "a303a5da3f8315a75815ff573da2eda055b3dda661385a1a5600085ea610726f",
+    "app\\services\\deduplication.py": "bf74bf48b55ba48ac2d8721a6350e3357644ebeed1ffef97cb1a1e770d11ea36",
+    "app\\services\\lead_service.py": "aabd6ed9369bf984a8bbaeb05148bcc7008b817414669d2f687a4bff1c8265ea",
+    "app\\services\\normalization.py": "21edc0d65657997865b36d221cdf063de67775e3f37602d52aebfb7cd0fff058",
+    "app\\services\\reliability.py": "c75e176e1592c140756292c0da9098328831e885b763aa682a60160d7d0cc8a3",
+    "app\\services\\safety.py": "3af0190f6e3442b2ba195ed41813aae546397018d3c16d99341534b2472150ee",
+    "app\\services\\scoring.py": "1585b1dbd357e4c0624e824ed549e64aa2d3b155db19fc9c7294cfe83fec2bae",
+    "app\\services\\status.py": "895a46a1e72896651d258ca713677a70ee02cc75ac701bb85810a3e067be12e2",
+    "app\\workflow\\__init__.py": "0c0cb2abcbcbb68d02fb64ba2c5cb3b2eadaaace9c6ef28865a1b7f4e8295813",
+    "app\\workflow\\lead_workflow.py": "3f46da8ba1d8584799f11951fed0eb1cd8028227134ba25461a0716c3a19e80c",
+    "evaluation\\run.py": "1a361a327ef0f7c38bb808617eda3cf1101c8767848de408bc19dc4dacca1452"
+  },
+  "split": "held_out",
+  "temperature": 0.1,
+  "actions": "simulated",
+  "provider_cost": null
+}
