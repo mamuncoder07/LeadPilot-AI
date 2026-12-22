@@ -83,7 +83,8 @@ def evaluate(case, version, model, pace):
 
 def checkpoint(path, case, version, model, pace):
     prompt = (ROOT.parent / "prompts" / f"qualification_{version}.txt").read_bytes()
-    digest = hashlib.sha256(json.dumps([case, model, pace], sort_keys=True).encode() + prompt
+    digest = hashlib.sha256(json.dumps([case, model, pace, get_settings().business_name],
+                                       sort_keys=True).encode() + prompt
                             + Path(__file__).read_bytes()).hexdigest()
     if path.exists():
         old = json.loads(path.read_text())

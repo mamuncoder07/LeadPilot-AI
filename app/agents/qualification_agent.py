@@ -45,7 +45,8 @@ def load_prompt_template(prompt_version: str) -> str:
     if normalized not in {"v1", "v2"}:
         raise ValueError(f"Unsupported qualification prompt version: '{prompt_version}'.")
     prompt_path = PROMPTS_DIR / f"qualification_{normalized}.txt"
-    return prompt_path.read_text(encoding="utf-8")
+    template = prompt_path.read_text(encoding="utf-8")
+    return template.replace("{{BUSINESS_NAME}}", get_settings().business_name)
 
 
 def build_lead_input_payload(lead: Lead, conversations: list[Conversation]) -> str:

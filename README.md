@@ -1,14 +1,12 @@
 # LeadPilot AI
-A local sales workspace for a technology-services team. Instagram enquiries and website forms arrive in different formats; manually joining contacts and deciding whom to call can delay a promising sale. LeadPilot keeps the conversation, qualification evidence and next action in one CRM.
 
-**What is real?** The FastAPI endpoints, LangGraph workflow, SQLite transactions and saved Gemini benchmark predictions are real. Instagram capture, outbound messages, Google Meet slot offers and confirmations are simulations. The offline demo uses a scripted client, not Gemini.
+LeadPilot AI helps sales teams decide which enquiries need a call, a follow-up, or a human review. It brings website forms and Instagram-style messages into one CRM and shows the evidence behind each recommendation.
 
-## Dashboard and key features
-![Offline dashboard showing the four synthetic leads and their routing](docs/screenshots/overview.png)
+![Dashboard showing synthetic leads, their sources and recent activity](docs/screenshots/overview.png)
 
-Capture enquiries from two channels, match identities across events, inspect evidence behind each score, and confirm a simulated booking or review a flagged conversation. The evaluation view is separate from the demo CRM.
+## How it works
 
-![Evaluation dashboard showing partial historical benchmark coverage](docs/screenshots/evaluation.png)
+The local demo uses **scripted extraction**. The optional live workflow uses **Gemini** to extract evidence. Both use the same scoring rules, consent checks, and SQLite records. Instagram events, outbound delivery, and Google Meet bookings are simulated.
 
 ## Run the demo (Windows PowerShell)
 From the repository root, using Python 3.12:
@@ -21,7 +19,21 @@ In a second terminal:
 ```powershell
 .\.venv\Scripts\python.exe -m streamlit run dashboard/app.py --server.address 127.0.0.1 --server.port 8501
 ```
-Open http://127.0.0.1:8501 and verify http://127.0.0.1:8001/demo-mode returns `{"offline":true}`. In **Capture**, select Consultation, Vendor research, Student project or Prompt injection and click **Run scenario**. For Consultation, choose a slot and confirm it. Only extraction is scripted; each run creates a fresh synthetic identity. Custom enquiries normally use a scripted clarification. See the [recording script](docs/DEMO_SCRIPT.md). The default local database is `phase4-demo.db`; for a fresh rehearsal with unused slots, set `$env:LEADPILOT_DEMO_DB = Join-Path $env:TEMP ("leadpilot-" + [guid]::NewGuid() + ".db")` before starting Uvicorn. No key required.
+
+Check that [demo mode](http://127.0.0.1:8001/demo-mode) returns `{"offline":true}`, then open the [dashboard](http://127.0.0.1:8501). No key is needed. In **Capture**, select a scenario and click **Run scenario**.
+
+| Scenario | What to inspect |
+|---|---|
+| Consultation | Review the Hot score and confirm a simulated slot. |
+| Vendor research | Read the personalized Warm follow-up. |
+| Student project | Verify that the Cold lead is parked without outreach. |
+| Prompt injection | Find the handover in Operations. |
+
+Each run generates a fresh contact. Custom messages normally trigger a scripted clarification. For unused slots without deleting the default `phase4-demo.db`, set this before starting Uvicorn:
+
+```powershell
+$env:LEADPILOT_DEMO_DB = Join-Path $env:TEMP ("leadpilot-" + [guid]::NewGuid() + ".db")
+```
 
 ## Architecture
 ```mermaid
@@ -46,7 +58,7 @@ LangGraph coordinates steps; Pydantic validates channel payloads and extraction;
 | [dashboard](dashboard/) | CRM workspace and offline API adapter |
 | [evaluation](evaluation/) | Synthetic labels, runner, checkpoints and analysis |
 | [tests](tests/) | Isolated workflow, failure and evaluation tests |
-| [docs](docs/) | Rubric, policies, PRD, demo and submission materials |
+| [docs](docs/) | Product brief, engineering notes, policies and scoring rubric |
 
 ## Qualification and routing
 The extractor proposes need, budget, timing, authority, company/location and contact details with evidence. Validation checks quotes and contradictory claims before scoring. The [rubric](docs/scoring_rubric.md) allocates 25 points each to fit and budget, 20 to urgency and 15 each to authority and intent. This prioritizes buyers with both a credible need and the ability to commission work.
@@ -54,6 +66,9 @@ The extractor proposes need, budget, timing, authority, company/location and con
 Hot (75–100) normally gets simulated consultation slots; Warm (40–74) gets an approved follow-up; Cold (below 40) is parked. Missing critical information can trigger up to two questions; an explicit timeout operation allows conservative rescoring after 24 hours by default. A confidence heuristic below 0.70 can trigger review. It is not a calibrated probability. Clarification and safety gates take precedence over category. The two-question limit reduces friction; a day allows an asynchronous reply. The review threshold favors human checks when evidence is thin. Warm outreach is immediate when eligible; simulated delivery avoids contacting real people and requires no calendar access.
 
 ## Configuration and API
+
+Set `BUSINESS_NAME` in the API environment or a private `.env` file and restart the API. It defaults to **LeadPilot AI** and appears in both prompts, clarification requests, consultation offers, and Warm follow-ups. This does not rename the dashboard or rewrite stored messages.
+
 Live generation (including benchmarks) needs private Gemini credentials. See [.env.example](.env.example); set `GEMINI_API_KEY` privately and `GEMINI_MODEL=gemini-3.5-flash-lite` to match the saved benchmark. Do not replace an existing private environment file. `QUALIFICATION_PROMPT_VERSION` selects v1/v2; `DATABASE_URL` selects storage. `AUTOMATED_MESSAGES_PER_24H` defaults to 3 to limit repeated contact; `CLARIFICATION_TIMEOUT_HOURS` and `CONFIDENCE_HANDOVER_THRESHOLD` configure the above defaults. Live-capable server command (not needed for demo): `.\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000`.
 
 Interactive schemas: http://127.0.0.1:8001/docs when the demo is running.
@@ -71,12 +86,19 @@ Each offline Consultation run creates a different synthetic Arjun handle. The tw
 
 Identity matches use normalized identifiers; conflicting matches go to review. Replay keys and conditional outbox claims protect simulated sends. Consent is checked again at delivery. Transient errors have bounded retries; recovery records can survive a database outage in a private local spool. These are not external exactly-once guarantees. [Guardrails](docs/guardrails.md) and [recovery instructions](docs/reliability.md) explain the limits. Use synthetic data and keep the demo on localhost.
 
-## Tests and evaluation
-Offline tests: `.\.venv\Scripts\python.exe -m pytest -m "not live_gemini" -q`. A live smoke test is separate; it is not required to reproduce the demo. Inspect the [dataset](evaluation/dataset.json), [latest saved report](evaluation/results/controlled/report.md), [confusion matrices and metrics](evaluation/results/controlled/) and [failure analysis](evaluation/results/controlled/findings.md) without calling a provider.
+## Offline tests
 
-Offline regression suite: **70 passed**, with the live connectivity test excluded. This checks application behavior, not live extraction quality.
+```powershell
+.\.venv\Scripts\python.exe -m pytest -m "not live_gemini" -q
+```
 
-45 synthetic scenarios: 8 development, 37 held out for each prompt. **48/74 completed, 5 failed, 21 unattempted**. These live Gemini results belong to an earlier implementation, not the current backend. See the [six changed implementation fingerprints](evaluation/analysis.md#benchmark-provenance). Accuracy excludes incomplete and safety-only cases; action accuracy includes completed safety cases.
+The offline suite covers the workflow, CRM, dashboard helpers, and recovery paths. It excludes the live connectivity test. The latest local run passed all 71 offline tests.
+
+## Historical Gemini evaluation
+
+The [dataset](evaluation/dataset.json) contains 45 synthetic cases: 8 development and 37 held out. Each prompt targeted the 37 held-out cases. **48/74 completed, 5 failed, and 21 were unattempted.** These results describe [earlier prompts and backend code](evaluation/analysis.md#benchmark-provenance), not current performance.
+
+![Historical benchmark coverage and confusion matrices](docs/screenshots/evaluation.png)
 
 | Result | v1 | v2 |
 |---|---:|---:|
@@ -85,13 +107,12 @@ Offline regression suite: **70 passed**, with the live connectivity test exclude
 | Hot recall | 9/10 | 9/10 |
 | Action correctness | 10/23 (43.5%) | 8/25 (32.0%) |
 
-Repeated transient errors stopped the controlled run. Cold coverage is zero for v1 and one for v2. On the same 16 classifiable completed cases the prompts got 12 and 13 correct. **No overall winner is justified.** Only 4/10 and 0/10 labelled Hot cases respectively reached slot offers. See the [verified metrics and dataset mapping](evaluation/analysis.md). Both prompts can correctly classify a Hot buyer and still ask an unnecessary question instead of offering slots. Billing was not measured. The scripts and checkpoints support inspection, not guaranteed identical live generations.
+Classification accuracy excludes incomplete and safety-only cases. Action correctness includes completed safety cases. Both prompts identified nine of ten Hot leads, but only four of the ten received slot offers with v1 and none with v2. No matched Cold cases were available. The evidence does not establish a winner. Billing was not measured.
 
-## Submission and next steps
-Demo video: pending (not yet recorded).
+Explore the [saved report](evaluation/results/controlled/report.md), [metrics and charts](evaluation/results/controlled/), and [case analysis](evaluation/analysis.md) without running a model.
 
-[Requirement audit](docs/REQUIREMENTS_CHECKLIST.md) · [Mini PRD](docs/MINI_PRD.md) · [Reflection](docs/REFLECTION.md) · [Interview guide](docs/INTERVIEW_GUIDE.md) · [Submission checklist](docs/SUBMISSION_CHECKLIST.md).
+## Next steps
 
-Before production: validate consent and identity provenance, add operator authentication and retention controls, stress-test concurrent workers, and calibrate routing on independent labelled data. Complete Cold coverage before choosing a prompt.
+The first priority is to reduce unnecessary questions without weakening safety checks. A hosted pilot also needs operator authentication, tenant isolation, retention limits, and delivery receipts. See the [product brief](docs/MINI_PRD.md) and [engineering reflection](docs/REFLECTION.md).
 
-**AI assistance:** Codex assisted with implementation, tests, evaluation tooling, documentation and verification. The repository is not represented as entirely hand-written by me.
+**AI assistance:** Codex assisted with implementation, testing, evaluation tooling, documentation, and verification. I did not write the entire project by hand.

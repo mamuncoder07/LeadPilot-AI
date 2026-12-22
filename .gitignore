@@ -53,8 +53,10 @@ Thumbs.db
 .vscode/
 .idea/
 
-# Original assignment document (excluded from public repo)
-AI_Engineer_Assignment_Lead_Automation_Candidate.docx
+# Private local documents and backups
+/*.docx
+/private-backups/
+*.bak
 
 # Local release preparation and historical working notes
 /*_REPORT.md

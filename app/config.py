@@ -4,7 +4,7 @@ import logging
 from functools import lru_cache
 from typing import Optional
 
-from pydantic import Field
+from pydantic import Field, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -19,6 +19,7 @@ class Settings(BaseSettings):
     )
 
     app_name: str = "LeadPilot AI"
+    business_name: str = "LeadPilot AI"
     app_version: str = "0.2.0"
     app_env: str = "development"
     log_level: str = "INFO"
@@ -34,6 +35,11 @@ class Settings(BaseSettings):
     duplicate_outreach_window_hours: int = Field(default=24, ge=0, le=87600)
     clarification_timeout_hours: int = 24
     confidence_handover_threshold: float = 0.70
+
+    @field_validator("business_name")
+    @classmethod
+    def normalize_business_name(cls, value: str) -> str:
+        return " ".join(value.split()) or "LeadPilot AI"
 
 
 @lru_cache

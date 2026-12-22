@@ -14,7 +14,7 @@
 
 **Non-functional requirements.** Keep credentials out of logs and source control. Separate synthetic demo data from benchmark runs. Bound retries and outbound volumes, check consent at send time, and retain a traceable event/action ID. Failed qualification must not be counted as a successful model prediction.
 
-**Success measures.** Measure time from capture to first appropriate action (not simply first send); Hot recall among labelled Hot leads; correct action rate among completed cases; review acceptance among resolved tickets; and duplicate sends per replayed event. These are proposed operational measures, not production results. The current benchmark observed 9/10 Hot recall for both prompts but only 10/23 and 8/25 correct actions. Reducing unnecessary clarification is a more immediate target than raising headline classification accuracy.
+**Success measures.** Measure time from capture to first appropriate action (not simply first send); Hot recall among labelled Hot leads; correct action rate among completed cases; review acceptance among resolved tickets; and duplicate sends per replayed event. These are proposed operational measures, not production results. The partial historical benchmark observed 9/10 Hot recall for both prompts but only 10/23 and 8/25 correct actions. Reducing unnecessary clarification is a more immediate target than raising headline classification accuracy.
 
 **Exclusions and risks.** No real messaging, calendar reservation, production authentication or conversion attribution. An unverified shared identifier can join the wrong records; hallucinated evidence can distort scoring; provider failures can bias evaluation coverage. Confidence is a heuristic.
 

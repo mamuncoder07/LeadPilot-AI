@@ -197,7 +197,7 @@ def test_cold_lead_classification_and_parking(
         responses=[
             _json_str(
                 {
-                    "business_requirement": "College assignment demo",
+                    "business_requirement": "College project demo",
                     "service_relevance": "out_of_scope",
                     "budget_clarity": "unknown",
                     "timeline_urgency": "none_or_unknown",

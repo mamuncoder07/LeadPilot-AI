@@ -2,7 +2,9 @@
 
 ## Shared Output Contract
 
-Both `qualification_v1.txt` and `qualification_v2.txt` target the exact same Pydantic schema (`QualificationExtraction` in `app/schemas.py`). Keeping the schema identical allows controlled A/B comparison in Phase 4 evaluation without changing downstream scoring or workflow code.
+Both `qualification_v1.txt` and `qualification_v2.txt` target the exact same Pydantic schema (`QualificationExtraction` in `app/schemas.py`). Keeping the schema identical allows controlled A/B comparison in evaluation without changing downstream scoring or workflow code.
+
+Both templates use `{{BUSINESS_NAME}}` for the operator’s business, configured with `BUSINESS_NAME` (default: LeadPilot AI). This differs from the [historical benchmark](../evaluation/analysis.md#benchmark-provenance). The name is operator configuration, not a field extracted from a prospect.
 
 ## Version History
 

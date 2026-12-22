@@ -332,7 +332,7 @@ def send_clarification_questions(
     greeting = f"Hi {lead.name}," if lead.name else "Hi there,"
     numbered = "\n".join(f"{idx}. {q}" for idx, q in enumerate(capped_questions, start=1))
     body = (
-        f"{greeting} thanks for reaching out to Prewise Digital! "
+        f"{greeting} thanks for reaching out to {get_settings().business_name}! "
         f"To route your request to the right specialist, could you quickly clarify:\n{numbered}"
     )
 
@@ -410,7 +410,7 @@ def start_simulated_booking_conversation(
     )
     greeting = f"Hi {lead.name}," if lead.name else "Hi there,"
     body = (
-        f"{greeting} thank you for sharing your project details with Prewise Digital. "
+        f"{greeting} thank you for sharing your project details with {get_settings().business_name}. "
         "We would love to schedule a 30-minute consultation call (Simulated Google Meet).\n"
         f"Available slots (all times shown with timezone):\n{slot_lines}\n"
         "Please reply with your preferred slot_id so we can verify availability and confirm."
@@ -582,7 +582,7 @@ def send_warm_follow_up(
         else " Let us know if you would like to share any additional project context."
     )
     body = (
-        f"{greeting} thanks for connecting with Prewise Digital regarding {req}. "
+        f"{greeting} thanks for connecting with {get_settings().business_name} regarding {req}. "
         "Our team delivers scoped AI workflows, automations, and custom integrations."
         f"{missing_sentence}"
     )
@@ -591,7 +591,7 @@ def send_warm_follow_up(
         db,
         lead,
         action_type="WARM_FOLLOW_UP",
-        subject="Following up on your inquiry with Prewise Digital",
+        subject=f"Following up on your inquiry with {get_settings().business_name}",
         body=body,
         idempotency_key=f"{lead.id}:WARM_FOLLOW_UP:{trigger_key}",
         metadata={"template": "warm_followup_v1"},

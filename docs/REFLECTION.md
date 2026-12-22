@@ -1,8 +1,15 @@
-# Reflection
-The most useful design decision was to separate extraction from action. A language model can recognize that a buyer is discussing an urgent integration; it should not decide what score to assign itself or whether an opted-out lead may be contacted. Python scoring, explicit workflow branches and templated actions make these decisions inspectable. SQLite and simulated integrations keep the exercise reproducible, at the cost of not demonstrating production throughput or remote delivery guarantees.
+# Engineering reflection
 
-The offline tests exercise replay, conflicting identities, interrupted delivery and handover without consuming model quota. The live evaluation revealed something those tests could not: even a correctly scored Hot case could receive a clarification question instead of a slot offer. Case 3 illustrates the gap. Both variants recovered nine of ten Hot leads, but correct workflow actions were much less frequent. Repeated transient provider errors left only 48 of 74 prompt-case evaluations complete. Cold coverage is especially thin. [Saved attempts](../evaluation/analysis.md) averaged 11.16 seconds for v1 and 11.61 for v2, including pauses, retries and failures. These are not pure inference times. Cost per lead is unavailable: complete billable usage and matched pricing are missing. Neither the partial aggregate nor the heuristic confidence should be treated as calibrated performance.
+## A score is not a next action
 
-The next experiment should distinguish genuinely missing buying information from optional profile fields and validate changes on development cases, not relabel the held-out misses. Operationally, a prospective pilot would also need access controls, retention limits and durable provider receipts.
+A buyer can describe an urgent project and still need a human response. LeadPilot separates those decisions: the extractor identifies evidence, Python calculates the score, and the workflow checks consent, risk, and missing information before acting. An operator can trace the recommendation back to the conversation.
 
-Codex assisted with the code, tests, evaluation runs and documentation. These observations describe repository evidence and engineering trade-offs; they do not claim that the candidate manually authored or independently experienced each step.
+The [historical Gemini evaluation](../evaluation/analysis.md) exposed a gap between recognizing a buyer and helping one. In case 3, both variants produced a Hot score but asked another question instead of offering a consultation. Both identified nine of ten labelled Hot leads. Only four received slot offers with v1 and none with v2. The next experiment should distinguish information needed to book a call from details that can wait until the call.
+
+## What the evidence supports
+
+The benchmark predates changes to the prompts and backend. Only 48 of 74 runs completed; five failed and 21 were never attempted. The matched cases included no Cold leads. Attempts averaged 11.16 seconds for v1 and 11.61 for v2, including pacing, retries, and failures. These timings do not isolate inference latency. Incomplete billing data prevents a reliable cost estimate.
+
+Scripted extraction makes replay, recovery, and opt-out behavior easy to test offline. It cannot show how a model handles unfamiliar language or whether a message reached a real customer. A hosted pilot would need independent labels, operator access controls, tenant isolation, retention limits, and delivery receipts. Measure correct actions and unwanted contact alongside classification accuracy.
+
+Codex assisted with implementation, tests, evaluation runs, and documentation.

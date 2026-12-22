@@ -1,9 +1,9 @@
-# Reading the Phase 4 benchmark
+# Historical Gemini benchmark
 
 The 45 scenarios were labelled before generation. Each ordinary case has a business judgement (Hot/Warm/Cold), an acceptable score band, a desired first or final action, and selected field labels. An opt-out or sensitive case instead has a safety disposition; its classification is not graded. Development and held-out messages are disjoint. These are synthetic labels from one author, not a blinded panel or production ground truth.
 
 ## Benchmark provenance
-The saved live Gemini comparison is historical: 48 of 74 planned runs completed, five failed and 21 were unattempted. The frozen dataset and prompts match the [controlled manifest](results/controlled/manifest.json), but six source files have different SHA-256 fingerprints today:
+The saved live Gemini comparison is historical: 48 of 74 planned runs completed, five failed and 21 were unattempted. The frozen dataset is unchanged. The [controlled manifest](results/controlled/manifest.json) records the original SHA-256 hashes. Six implementation files had already diverged at the initial public release:
 
 - [Application configuration](../app/config.py)
 - [Action delivery](../app/services/actions.py)
@@ -12,9 +12,11 @@ The saved live Gemini comparison is historical: 48 of 74 planned runs completed,
 - [Status handling](../app/services/status.py)
 - [Workflow orchestration](../app/workflow/lead_workflow.py)
 
+Since then, the [v1](../prompts/qualification_v1.txt) and [v2](../prompts/qualification_v2.txt) templates and [prompt loader](../app/agents/qualification_agent.py) have been updated to use a configurable business name. The [runner](run.py) now includes that name in its checkpoint key. The original templates remain in Git history at `f8cfea1`. Saved model notes can contain the former business name.
+
 The saved predictions reproduce the reported metrics; that does not validate the changed backend. Offline scenario tests use scripted extraction and do not extend benchmark coverage.
 
-## Assignment coverage: all 45 frozen scenarios
+## Dataset coverage: all 45 frozen scenarios
 
 Numbers below are inclusive case IDs in the [dataset](dataset.json). These are descriptive, overlapping tags assigned for this audit, not new labels or an independent adjudication. Development: 1–2, 13–14, 25–26, 37–38. All remaining IDs are held out. Count each ID once within a row.
 
@@ -32,7 +34,7 @@ All seven minima are represented under this interpretation. Cases 18 and 24 are 
 
 ## Offline verification of saved Gemini results
 
-Recomputed both [full](results/controlled/metrics.json) and [matched](results/controlled/paired.json) metric objects with the pure [metrics function](report.py) from [saved predictions](results/controlled/predictions.json) and held-out labels. Both matched exactly, including confusion matrices. All [manifest](results/controlled/manifest.json) input hashes matched. No generation, imputation, relabelling or scripted demo results. Five failures and 21 unattempted outcomes are not classification misses.
+Recomputed both [full](results/controlled/metrics.json) and [matched](results/controlled/paired.json) metric objects with the pure [metrics function](report.py) from [saved predictions](results/controlled/predictions.json) and held-out labels. Both matched exactly, including confusion matrices. This verifies metric arithmetic, not current source fingerprints. No generation, imputation, relabelling or scripted demo results. Five failures and 21 unattempted outcomes are not classification misses.
 
 | Measure | v1 | v2 |
 |---|---:|---:|
@@ -64,7 +66,7 @@ Unscored matrix entries are all zero. The generator substitutes zero for undefin
 | Replay | 2/2 | 2/2 |
 | Mean elapsed seconds | 11.83 | 11.36 |
 
-No matched Cold cases. Neither prompt wins overall. v2 is a configuration default, not a benchmark recommendation. To protect Hot recall, inspect the two different misses and monitor slot offers separately: clarification and safety can override a correct label. Do not relax safety to increase bookings. No frozen prompt or scoring changes were made; test proposed changes on development inputs before a new independent comparison.
+No matched Cold cases. Neither prompt wins overall. v2 is a configuration default, not a benchmark recommendation. To protect Hot recall, inspect the two different misses and monitor slot offers separately: clarification and safety can override a correct label. Do not relax safety to increase bookings. The original comparison held scoring fixed; test proposed changes on development inputs before a new independent comparison.
 
 ## Concrete failure modes
 
