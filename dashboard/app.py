@@ -5,6 +5,7 @@ import os
 from pathlib import Path
 import sys
 from uuid import uuid4
+from secrets import token_hex
 
 import httpx
 import streamlit as st
@@ -19,6 +20,8 @@ from dashboard.data import booking_rows, crm_rows, overview_counts, pipeline_cou
 from dashboard.scenarios import SCENARIOS, enquiry
 from dashboard.evaluation_view import evaluation
 from app.guardrails.security import mask_pii_in_text
+
+PUBLIC_DEMO = os.getenv("LEADPILOT_PUBLIC_DEMO") == "1"
 
 PAGES = {
     "Overview": ("space_dashboard", "Lead volume, automation and the work that needs attention."),
@@ -36,8 +39,18 @@ def client(url):
 
 def api(path, payload=None):
     try:
-        http = client(os.getenv("LEADPILOT_API_URL", "http://127.0.0.1:8001"))
-        response = http.get(path) if payload is None else http.post(path, json=payload)
+        url = "http://127.0.0.1:8001"
+        headers = {}
+        if PUBLIC_DEMO:
+            url = "http://127.0.0.1:18081"
+            headers["X-Demo-Session"] = st.session_state.setdefault("_demo_token", token_hex(32))
+        else:
+            url = os.getenv("LEADPILOT_API_URL", url)
+        http = client(url)
+        response = http.request("GET" if payload is None else "POST", path, headers=headers, json=payload)
+        if PUBLIC_DEMO and response.status_code in (429, 503, 404):
+            st.warning("Demo busy, session expired or action limit reached. Wait a moment or reload for a fresh session.")
+            st.stop()
         if path == "/demo-mode" and response.status_code == 404:
             return {"offline": False}
         response.raise_for_status()
@@ -215,7 +228,10 @@ def booking_panel(record, allow_reply=False):
             slots = {s["label"]: s["slot_id"] for s in booking["offered_slots"]}
             choice = st.selectbox("Simulated Google Meet slot", list(slots), key=f"slot-{booking['id']}")
             if st.button("Confirm simulated booking", icon=":material/event_available:", key=f"confirm-{booking['id']}"):
-                reply = api(path + "/reply", {"message": f"Please confirm {slots[choice]}"})
+                if PUBLIC_DEMO:
+                    reply = api(path + "/confirm/" + slots[choice], {})
+                else:
+                    reply = api(path + "/reply", {"message": f"Please confirm {slots[choice]}"})
                 if reply["booking_confirmed"]:
                     st.rerun()
                 st.warning("Slot unavailable. Try another offered time.")
@@ -225,7 +241,8 @@ def booking_panel(record, allow_reply=False):
 
 def crm(leads):
     left, middle, right = st.columns([2, 1, 1])
-    search = left.text_input("Search leads", placeholder="Name, company or lead ID").strip().casefold()
+    search = left.text_input("Search leads", placeholder="Name, company or lead ID",
+                             max_chars=64 if PUBLIC_DEMO else None).strip().casefold()
     rows = crm_rows(leads, middle.selectbox("Source", ["All", "instagram", "website"]),
                     right.selectbox("Category", ["All", "Hot", "Warm", "Cold", "Unscored"]))
     ids = {r["id"] for r in rows}
@@ -249,7 +266,10 @@ def crm(leads):
 
 def capture():
     st.caption("Scripted LLM extraction · real local scoring and persistence · simulated messages and Google Meet")
-    preset, custom = st.tabs(["Synthetic scenarios", "Custom enquiry"])
+    if PUBLIC_DEMO:
+        preset = st.container()
+    else:
+        preset, custom = st.tabs(["Synthetic scenarios", "Custom enquiry"])
     with preset:
         scenario = st.session_state.setdefault("scenario", next(iter(SCENARIOS)))
         with st.container(key="scenarios"):
@@ -264,8 +284,11 @@ def capture():
         ui(card(f'<div class="row">{person({"name": name})}{badge(channel.title())}</div>'
                 f'<div class="quote">{escape(message)}</div>', "preview"))
         if st.button("Run scenario", type="primary", icon=":material/play_arrow:"):
-            source, payload = enquiry(scenario)
-            result = api("/webhooks/" + source, payload)
+            if PUBLIC_DEMO:
+                result = api("/scenario/" + scenario, {})
+            else:
+                source, payload = enquiry(scenario)
+                result = api("/webhooks/" + source, payload)
             st.session_state[scenario] = (result["lead"]["id"], result["workflow"])
         if scenario in st.session_state:
             lead_id, workflow = st.session_state[scenario]
@@ -280,6 +303,8 @@ def capture():
             booking_panel(record, allow_reply=True)
             qualification(record)
             history(record)
+    if PUBLIC_DEMO:
+        return
     with custom:
         st.caption("Use synthetic data only. Unmatched enquiries use a scripted clarification unless safety takes precedence.")
         source = st.radio("Simulated channel", ["instagram", "website"], horizontal=True)
@@ -319,7 +344,8 @@ def operations():
             selected = pending[ticket]
             with st.form(f"review-{ticket}"):
                 ui(section("Resolve human review", "shield") + f'<div class="quote">{safe(selected["reason"].replace("_", " "))}</div>')
-                notes = st.text_area("Resolution notes", max_chars=1000, placeholder="Document the decision and next step.")
+                notes = "Reviewed in synthetic demo." if PUBLIC_DEMO else st.text_area(
+                    "Resolution notes", max_chars=1000, placeholder="Document the decision and next step.")
                 st.caption("Resolution records a decision. It does not grant consent to contact the customer.")
                 if st.form_submit_button("Resolve ticket", type="primary"):
                     if not notes.strip():
@@ -343,6 +369,8 @@ def operations():
 st.set_page_config(page_title="LeadPilot AI", page_icon=":material/near_me:", layout="wide")
 st.html(ROOT / "dashboard/style.css")
 view = navigation()
+if PUBLIC_DEMO:
+    st.caption("Private synthetic session · 16 actions · expires after 10 minutes of inactivity. Reloading starts over.")
 offline = view == "Evaluation" or api("/demo-mode").get("offline") is True
 mode = "Saved results" if view == "Evaluation" else "Offline demo" if offline else "Connected API"
 ui(f'<div class="head"><div><div class="title" role="heading" aria-level="1">{view}</div>'

@@ -9,6 +9,8 @@ LeadPilot AI helps sales teams decide which enquiries need a call, a follow-up, 
 The local demo uses **scripted extraction**. The optional live workflow uses **Gemini** to extract evidence. Both use the same scoring rules, consent checks, and SQLite records. Instagram events, outbound delivery, and Google Meet bookings are simulated.
 
 ## Run the demo (Windows PowerShell)
+For a hosted, synthetic-only workspace with isolated visitor data, see the [Render deployment guide](docs/RENDER.md). The commands below are for local development.
+
 From the repository root, using Python 3.12:
 ```powershell
 py -3.12 -m venv .venv
@@ -92,7 +94,7 @@ Identity matches use normalized identifiers; conflicting matches go to review. R
 .\.venv\Scripts\python.exe -m pytest -m "not live_gemini" -q
 ```
 
-The offline suite covers the workflow, CRM, dashboard helpers, and recovery paths. It excludes the live connectivity test. The latest local run passed all 71 offline tests.
+The offline suite covers the workflow, CRM, dashboard, recovery paths, and public demo isolation. It excludes the live connectivity test.
 
 ## Historical Gemini evaluation
 
