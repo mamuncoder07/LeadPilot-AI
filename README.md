@@ -94,4 +94,4 @@ Demo video: pending (not yet recorded).
 
 Before production: validate consent and identity provenance, add operator authentication and retention controls, stress-test concurrent workers, and calibrate routing on independent labelled data. Complete Cold coverage before choosing a prompt.
 
-**AI assistance:** Codex assisted with implementation, tests, evaluation tooling, documentation and verification. The repository is not represented as entirely hand-written by the candidate.
+**AI assistance:** Codex assisted with implementation, tests, evaluation tooling, documentation and verification. The repository is not represented as entirely hand-written by me.
